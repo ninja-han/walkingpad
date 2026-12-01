@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walking Pad 走步機</title>
+    <style>
+        /* 重置預設邊距，確保滿版無縫隙 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f5f7; /* 電腦版兩側留白時的柔和底色 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 0; /* 消除圖片之間的預設行高空隙 */
+        }
+
+        /* 響應式主容器 */
+        .lp-container {
+            width: 100%;
+            max-width: 800px; /* 電腦版最大寬度限制，維持最佳閱讀與視覺比例 (可依切圖原始寬度調整，如 750px 或 1000px) */
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 圖片自適應設定 */
+        .lp-container img {
+            width: 100%;
+            height: auto;
+            display: block; /* 關鍵：消除圖片底部預設的 4px 空白 */
+            border: 0;
+        }
+
+        /* 回到頂部懸浮按鈕 (提升長網頁瀏覽體驗) */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            background-color: rgba(20, 40, 75, 0.85);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            line-height: 44px;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: rgba(20, 40, 75, 1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="lp-container">
+        <img src="images/01.jpg" alt="Walking Pad 產品介紹 01">
+        <img src="images/02.jpg" alt="Walking Pad 產品介紹 02">
+        <img src="images/03.jpg" alt="Walking Pad 產品介紹 03" loading="lazy">
+        <img src="images/04.jpg" alt="Walking Pad 產品介紹 04" loading="lazy">
+        <img src="images/05.jpg" alt="Walking Pad 產品介紹 05" loading="lazy">
+        <img src="images/06.jpg" alt="Walking Pad 產品介紹 06" loading="lazy">
+        <img src="images/07.jpg" alt="Walking Pad 產品介紹 07" loading="lazy">
+        <img src="images/08.jpg" alt="Walking Pad 產品介紹 08" loading="lazy">
+        <img src="images/09.jpg" alt="Walking Pad 產品介紹 09" loading="lazy">
+        <img src="images/10.jpg" alt="Walking Pad 產品介紹 10" loading="lazy">
+        <img src="images/11.jpg" alt="Walking Pad 產品介紹 11" loading="lazy">
+        <img src="images/12.jpg" alt="Walking Pad 產品介紹 12" loading="lazy">
+        <img src="images/13.jpg" alt="Walking Pad 產品介紹 13" loading="lazy">
+        <img src="images/14.jpg" alt="Walking Pad 產品介紹 14" loading="lazy">
+        <img src="images/15.jpg" alt="Walking Pad 產品介紹 15" loading="lazy">
+        <img src="images/16.jpg" alt="Walking Pad 產品介紹 16" loading="lazy">
+        <img src="images/17.jpg" alt="Walking Pad 產品介紹 17" loading="lazy">
+        <img src="images/18.jpg" alt="Walking Pad 產品介紹 18" loading="lazy">
+        <img src="images/19.jpg" alt="Walking Pad 產品介紹 19" loading="lazy">
+        <img src="images/20.jpg" alt="Walking Pad 產品介紹 20" loading="lazy">
+        <img src="images/21.jpg" alt="Walking Pad 產品介紹 21" loading="lazy">
+        <img src="images/22.jpg" alt="Walking Pad 產品介紹 22" loading="lazy">
+        <img src="images/23.jpg" alt="Walking Pad 產品介紹 23" loading="lazy">
+        <img src="images/24.jpg" alt="Walking Pad 產品介紹 24" loading="lazy">
+        <img src="images/25.jpg" alt="Walking Pad 產品介紹 25" loading="lazy">
+    </main>
+
+    <!-- 回到頂部按鈕 -->
+    <button class="back-to-top" id="backToTop" title="回到頂部" aria-label="回到頂部">▲</button>
+
+    <script>
+        // 1. 自動副檔名容錯機制：若 .jpg 載入失敗，自動嘗試載入 .png 或 .gif
+        document.querySelectorAll('.lp-container img').forEach(img => {
+            img.addEventListener('error', function() {
+                if (this.src.endsWith('.jpg')) {
+                    this.src = this.src.replace('.jpg', '.png');
+                } else if (this.src.endsWith('.png')) {
+                    this.src = this.src.replace('.png', '.gif');
+                }
+            }, { once: false });
+        });
+
+        // 2. 回到頂部按鈕顯示與點擊平滑捲動
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
